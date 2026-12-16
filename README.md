@@ -9,6 +9,8 @@ This repository contains all code examples, templates, scripts, and configuratio
 
 These files were written for the Second Edition. The Third Edition has 24 chapters in a different order, so use this table instead of the chapter number printed in your copy.
 
+The book prints links that end in a chapter, such as `.../agentic-development-companion/chapter-12/`. GitHub does not open those, so start from this page.
+
 | Third Edition chapter | Folder here |
 |---|---|
 | 1. The Agentic Development Revolution | `chapter-01` |
