@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(*.env*)",
+      "Read(*secret*)",
+      "Read(*credential*)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Write(*.env*)",
+      "Write(*.pem)",
+      "Write(*.key)",
+      "Bash(rm -rf*)",
+      "Bash(*--force*)",
+      "Bash(curl*|*)",
+      "Bash(wget*|*)",
+      "Bash(*>>/etc/*)",
+      "Bash(chmod 777*)",
+      "Bash(*DROP *)",
+      "Bash(*DELETE FROM*WHERE 1=1*)"
+    ],
+    "allow": [
+      "Read(src/*)",
+      "Read(tests/*)",
+      "Read(docs/*)",
+      "Edit(src/*)",
+      "Edit(tests/*)",
+      "Bash(npm test*)",
+      "Bash(npm run lint*)",
+      "Bash(npm run build*)",
+      "Bash(git status)",
+      "Bash(git diff*)"
+    ],
+    "ask": [
+      "Write(*)",
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(npm install*)",
+      "Bash(npm publish*)"
+    ],
+    "defaultMode": "default"
+  },
+  "logging": {
+    "enabled": true,
+    "level": "actions",
+    "includeContent": false
+  }
+}

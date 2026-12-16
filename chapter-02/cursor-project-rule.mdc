@@ -1,0 +1,13 @@
+---
+description: "Core project conventions"
+alwaysApply: true
+---
+
+# Project Rules
+
+## Conventions
+- [Your coding conventions here]
+
+## Important Files
+- CLAUDE.md - Project context
+- context/core/SESSION_STATE.md - Session state

@@ -1,0 +1,20 @@
+Checking cross-project status...
+
+**Status: BLOCKED**
+
+The avatar feature has dependencies that aren't ready:
+
+1. [DONE] shared-types: Avatar type defined
+   (completed 2026-01-18)
+2. [PENDING] backend-api: Upload endpoint
+   not yet implemented
+   - Assigned to: @marcus
+   - Status: In Progress
+   - Estimated ready: 2026-01-20
+
+**Recommendation:** We can work on the UI components and
+placeholder logic today, but actual API integration should
+wait until the endpoint is ready.
+
+Should I proceed with the UI-only implementation, or would
+you like to work on something else?

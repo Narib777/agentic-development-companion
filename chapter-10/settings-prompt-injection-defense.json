@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(curl*|*)",
+      "Bash(wget*|*)",
+      "Bash(*|*sh)",
+      "Bash(*>*)",
+      "Bash(*base64*decode*)"
+    ]
+  }
+}

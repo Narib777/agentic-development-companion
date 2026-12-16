@@ -1,0 +1,51 @@
+name: Quality Checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Run pre-commit
+        uses: pre-commit/action@v3.0.0
+
+      - name: Run tests
+        run: pytest --cov=src --cov-report=xml
+
+      - name: Check coverage
+        run: |
+          coverage report --fail-under=80
+
+  build:
+    runs-on: ubuntu-latest
+    needs: quality
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          # Your build command
+          make build
+
+      - name: Verify build artifacts
+        run: |
+          # Verify expected outputs exist
+          test -f dist/app.js

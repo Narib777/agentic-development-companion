@@ -1,0 +1,7 @@
+Your Work
++-- mobile-app/           # iOS application (Swift)
++-- backend-api/          # REST API (Node.js/TypeScript)
++-- shared-types/         # TypeScript type definitions
++-- deployment-infra/     # Terraform configurations
++-- documentation/        # Documentation site (Markdown/MDX)
++-- admin-dashboard/      # Internal admin tool (React)

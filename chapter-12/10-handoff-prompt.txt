@@ -1,0 +1,12 @@
+"We just completed the avatar upload endpoint in backend-api.
+
+Please update CROSS_PROJECT_COORDINATION.md:
+1. Mark the backend-api avatar endpoint as complete
+2. Note that mobile-app and admin-dashboard can now proceed
+3. Add implementation notes other projects need:
+   - Endpoint: POST /api/v1/users/me/avatar
+   - Format: multipart/form-data, field name 'avatar'
+   - Max size: 5MB
+   - Returns: { avatarUrl: string, thumbnailUrl: string }
+
+Then update our SESSION_STATE.md with today's progress."

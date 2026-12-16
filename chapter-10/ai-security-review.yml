@@ -1,0 +1,28 @@
+# .github/workflows/ai-review.yml
+name: AI Security Review
+on: [pull_request]
+
+jobs:
+  security-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read  # Read-only access to code
+      pull-requests: write  # Can comment on PRs
+      # No secrets access
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: AI Security Analysis
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Note: API key is the only secret, and it's not accessible to AI
+        run: |
+          claude --allowedTools "Read,Grep,Glob" \
+                 --no-write \
+                 --output-format json \
+                 "Review the changes in this PR for security issues.
+                  Check for OWASP Top 10 vulnerabilities.
+                  Output findings as JSON."

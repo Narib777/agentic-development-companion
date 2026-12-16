@@ -1,0 +1,17 @@
+{
+  "workspace": {
+    "coordination_file": "/workspace/CROSS_PROJECT_COORDINATION.md",
+    "shared_patterns": "/workspace/patterns/",
+    "adr_registry": "/workspace/decisions/"
+  },
+  "conventions": {
+    "date_format": "ISO8601",
+    "id_format": "uuid",
+    "error_format": "standard_envelope"
+  },
+  "cross_project": {
+    "check_coordination_on_start": true,
+    "require_dependency_check": ["api_changes", "type_changes"],
+    "notify_on_completion": ["breaking_changes"]
+  }
+}

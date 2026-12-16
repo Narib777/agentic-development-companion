@@ -1,0 +1,6 @@
+Failure Points:
++-- No shared source of truth for API contracts
++-- Each AI optimized locally without global context
++-- "Common patterns" diverged across repositories
++-- No pre-implementation coordination check
++-- Testing happened per-repo, not across system

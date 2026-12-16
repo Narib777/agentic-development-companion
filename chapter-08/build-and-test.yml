@@ -1,0 +1,42 @@
+# .github/workflows/build.yml
+# CI pipeline with regression checking
+# Chapter 8: Build Automation and Regression Prevention
+
+name: Build & Test
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup
+        run: |
+          # Setup steps for your project
+
+      - name: Build
+        run: |
+          npm run build
+
+      - name: Test
+        run: |
+          npm test -- --coverage
+
+      - name: Check Regressions
+        run: |
+          ./.build_tracking/scripts/check_regression.sh
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v3
+
+      - name: Archive Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: dist/

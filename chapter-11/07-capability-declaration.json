@@ -1,0 +1,13 @@
+{
+  "capabilities": {
+    "tools": {
+      "navigate": true,
+      "screenshot": true,
+      "click": true,
+      "type": true
+    },
+    "resources": {
+      "pageContent": true
+    }
+  }
+}

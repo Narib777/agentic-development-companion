@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(*$AWS_SECRET*)",
+      "Bash(*$API_KEY*)",
+      "Bash(*$DATABASE_PASSWORD*)",
+      "Bash(echo $*KEY*)",
+      "Bash(echo $*SECRET*)",
+      "Bash(echo $*PASSWORD*)"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
++-------------------------------------------------------------+
+              Cross-Project Coordination System
++-------------------------------------------------------------+
+
+  +-------------------+    +---------------------------------+
+     Coordination           Consistent Context Structure
+        File               (Same patterns in each project)
+
+     Central hub           CLAUDE.md with references
+     for cross-            SESSION_STATE.md with links
+     project state         Standard naming conventions
+  +-------------------+    +---------------------------------+
+
+  +-------------------+    +---------------------------------+
+      Session                  Dependency Tracking
+     Awareness
+
+     Which project         What depends on what
+     Current state         Build/deploy order
+     Cross-project         Breaking change protocols
+     implications          API contracts
+  +-------------------+    +---------------------------------+
+
++-------------------------------------------------------------+

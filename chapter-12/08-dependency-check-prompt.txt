@@ -1,0 +1,8 @@
+"I want to implement avatar display in the mobile app.
+
+Before we start, check CROSS_PROJECT_COORDINATION.md:
+- Is the backend avatar API implemented and deployed?
+- Are the shared types updated with the Avatar type?
+- Are there any blockers or pending decisions?
+
+Tell me if we're ready to proceed or what's blocking us."

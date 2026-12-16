@@ -1,0 +1,82 @@
+# Deployment Guardrails — Safety Interlock, Canary, and Auto-Rollback
+# Chapter 14: CI/CD Integration
+#
+# Three progressive safety patterns for deployment:
+# 1. Pre-deployment safety checks (test results, active alerts, deployment window)
+# 2. Canary deployment (5% traffic, monitor, expand or rollback)
+# 3. Automatic rollback on failure
+#
+# These are partial workflow snippets — integrate them into your deployment workflows.
+
+# --- Safety Interlock Pattern ---
+# Add as a job that runs before the actual deploy job.
+deployment-safety:
+  steps:
+    - name: Pre-deployment checks
+      run: |
+        # 1. Verify tests passed
+        if [ "${{ needs.test.result }}" != "success" ]; then
+          echo "Tests must pass before deployment"
+          exit 1
+        fi
+
+        # 2. Verify no critical alerts
+        ACTIVE_ALERTS=$(curl -s "$MONITORING_URL/api/alerts?severity=critical" | jq '.count')
+        if [ "$ACTIVE_ALERTS" -gt 0 ]; then
+          echo "Cannot deploy with $ACTIVE_ALERTS critical alerts"
+          exit 1
+        fi
+
+        # 3. Verify deployment window (optional)
+        HOUR=$(date +%H)
+        if [ "$HOUR" -lt 9 ] || [ "$HOUR" -gt 16 ]; then
+          echo "Deployments blocked outside 9AM-5PM"
+          echo "Use emergency workflow for off-hours"
+          exit 1
+        fi
+
+# --- Canary Deployment Pattern ---
+# Deploy to a small percentage of traffic first, then expand.
+canary-deploy:
+  steps:
+    - name: Deploy canary (5% traffic)
+      run: |
+        # Route 5% of traffic to new version
+        kubectl patch deployment $APP \
+          -p '{"spec":{"strategy":{"rollingUpdate":{"maxSurge":"5%"}}}}'
+        echo "Canary deployed. Monitoring..."
+
+    - name: Monitor canary (10 min)
+      run: |
+        sleep 600  # 10 minutes
+        ERROR_RATE=$(curl -s "$METRICS_URL/error-rate?version=canary")
+        if (( $(echo "$ERROR_RATE > 0.01" | bc -l) )); then
+          echo "Error rate $ERROR_RATE exceeds threshold"
+          kubectl rollout undo deployment/$APP
+          exit 1
+        fi
+        echo "Canary healthy. Proceeding."
+
+    - name: Full rollout
+      run: kubectl rollout resume deployment/$APP
+
+# --- Automatic Rollback Pattern ---
+# Runs only if the deploy job fails.
+auto-rollback:
+  needs: deploy
+  if: failure()
+  steps:
+    - name: Automatic rollback
+      run: |
+        echo "Deployment failed. Rolling back..."
+        kubectl rollout undo deployment/$APP
+
+        # Wait and verify
+        kubectl rollout status deployment/$APP --timeout=300s
+        sleep 30
+
+        if ! curl -sf "$HEALTH_URL"; then
+          echo "CRITICAL: Rollback failed. Page on-call."
+          exit 1
+        fi
+        echo "Rollback successful."

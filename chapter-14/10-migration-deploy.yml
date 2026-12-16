@@ -1,0 +1,36 @@
+# Database Migration Deployment (Safety Pattern)
+# Chapter 14: CI/CD Integration
+#
+# Separate workflow for database migrations with extra safeguards.
+# Lessons learned from production incidents:
+# - Application rollback != database rollback
+# - Large migrations need maintenance windows
+# - Migration state ("in progress") is different from "failed"
+#
+# This is a partial workflow snippet — integrate into your deploy pipeline.
+
+migration-deploy:
+  steps:
+    - name: Check migration size
+      run: |
+        # Migrations affecting >100K rows need off-hours window
+        AFFECTED_ROWS=$(./scripts/estimate-migration-impact.sh)
+        if [ "$AFFECTED_ROWS" -gt 100000 ]; then
+          echo "Large migration detected ($AFFECTED_ROWS rows)"
+          echo "Must run during maintenance window"
+          exit 1
+        fi
+
+    - name: Run migration with monitoring
+      run: |
+        # Start migration with timeout
+        timeout 300 npm run migrate || {
+          echo "Migration timed out or failed"
+          echo "DO NOT ROLLBACK - check database state"
+          exit 1
+        }
+
+    - name: Verify migration complete
+      run: |
+        # Only proceed if migration is confirmed complete
+        npm run migrate:status | grep "All migrations applied"

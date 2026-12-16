@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "browser": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-puppeteer"],
+      "env": {
+        "TEST_USERNAME": "${TEST_USERNAME}",
+        "TEST_PASSWORD": "${TEST_PASSWORD}"
+      }
+    }
+  }
+}

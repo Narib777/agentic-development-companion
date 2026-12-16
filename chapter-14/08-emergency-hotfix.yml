@@ -1,0 +1,101 @@
+# Emergency Hotfix Workflow
+# Chapter 14: CI/CD Integration
+#
+# Manual-trigger-only workflow for critical production issues.
+# Features:
+# - Required reason field (creates accountability)
+# - Optional test skip (logged as high-risk)
+# - Automatic incident record via GitHub Issue
+# - Separate production-emergency environment (different approval rules)
+#
+# Place this file at: .github/workflows/emergency-hotfix.yml
+
+name: Emergency Hotfix
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for emergency deployment (will be logged)'
+        required: true
+        type: string
+      skip_tests:
+        description: 'Skip test suite (EXTREME CAUTION)'
+        type: boolean
+        default: false
+      notify_team:
+        description: 'Send team notification'
+        type: boolean
+        default: true
+
+jobs:
+  emergency-deploy:
+    name: Emergency Deployment
+    runs-on: ubuntu-latest
+    environment: production-emergency  # Separate environment, can have different rules
+
+    steps:
+      - name: Log emergency deployment
+        run: |
+          echo "[EMERGENCY] EMERGENCY DEPLOYMENT INITIATED"
+          echo "========================================"
+          echo "Reason: ${{ github.event.inputs.reason }}"
+          echo "Initiated by: ${{ github.actor }}"
+          echo "Skip tests: ${{ github.event.inputs.skip_tests }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Time: $(date -u)"
+          echo "========================================"
+
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        if: github.event.inputs.skip_tests != 'true'
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to production
+        run: npm run deploy:production
+        env:
+          DEPLOY_TOKEN: ${{ secrets.PRODUCTION_DEPLOY_TOKEN }}
+
+      - name: Verify deployment
+        run: |
+          sleep 30
+          curl -sf https://api.example.com/health || exit 1
+
+      - name: Create incident record
+        run: |
+          gh issue create \
+            --title "[EMERGENCY] Emergency deployment: ${{ github.event.inputs.reason }}" \
+            --body "## Emergency Deployment Record
+
+          **Deployed by:** ${{ github.actor }}
+          **Time:** $(date -u)
+          **Commit:** ${{ github.sha }}
+          **Tests skipped:** ${{ github.event.inputs.skip_tests }}
+
+          **Reason:**
+          ${{ github.event.inputs.reason }}
+
+          ---
+          *This issue was automatically created to document the emergency deployment.*
+          *Please add post-incident notes and link any related issues.*" \
+            --label "incident,emergency"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Notify team
+        if: github.event.inputs.notify_team == 'true'
+        run: |
+          echo "Sending notification to team..."
+          # Add Slack/email notification here

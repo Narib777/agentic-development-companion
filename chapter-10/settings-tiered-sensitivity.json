@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(restricted/*)",
+      "Read(confidential/*)",
+      "Edit(restricted/*)",
+      "Edit(confidential/*)"
+    ],
+    "allow": [
+      "Read(public/*)",
+      "Read(internal/*)",
+      "Edit(internal/*)"
+    ]
+  },
+  "context": {
+    "excludePaths": [
+      "restricted/**",
+      "confidential/**"
+    ]
+  }
+}

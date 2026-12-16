@@ -1,0 +1,53 @@
+# Custom quality hooks for .pre-commit-config.yaml
+# Add these to your existing configuration
+
+repos:
+  # File size check - catches files that have grown too large
+  - repo: local
+    hooks:
+      - id: check-file-size
+        name: Check file size (max 400 lines)
+        entry: bash -c 'for f in "$@"; do
+                 lines=$(wc -l < "$f");
+                 if [ "$lines" -gt 400 ]; then
+                   echo "$f has $lines lines (max 400)";
+                   exit 1;
+                 fi;
+               done'
+        language: system
+        types: [python]
+
+  # TODO/FIXME detection - catches untracked technical debt markers
+  - repo: local
+    hooks:
+      - id: check-todos
+        name: Check for untracked TODOs
+        entry: bash -c 'if grep -rn "TODO\|FIXME" --include="*.py" "$@" |
+                 grep -v "# TODO(tracked)"; then
+                 echo "Untracked TODOs found";
+                 exit 1;
+               fi'
+        language: system
+        pass_filenames: false
+
+  # Debug statement detection - catches dev-only code before commit
+  - repo: local
+    hooks:
+      - id: no-debug
+        name: Check for debug statements
+        entry: bash -c 'if grep -rn "console.log\|print(\|debugger"
+                 --include="*.ts" --include="*.js" "$@"; then
+                 echo "Debug statements found";
+                 exit 1;
+               fi'
+        language: system
+        types: [javascript, typescript]
+
+  # Custom pattern check script (see check_patterns.sh)
+  - repo: local
+    hooks:
+      - id: check-patterns
+        name: Check code patterns
+        entry: .build_tracking/scripts/check_patterns.sh
+        language: script
+        pass_filenames: false

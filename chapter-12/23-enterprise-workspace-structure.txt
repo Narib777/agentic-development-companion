@@ -1,0 +1,13 @@
+/techmart-workspace/
++-- CROSS_PROJECT_COORDINATION.md    # Master coordination
++-- domains/
+|   +-- user-domain-coordination.md   # User services (3 repos)
+|   +-- order-domain-coordination.md  # Order services (4 repos)
+|   +-- catalog-domain-coordination.md # Catalog services (3 repos)
+|   +-- payment-domain-coordination.md # Payment services (2 repos)
++-- patterns/
+|   +-- api-v2-standards.md           # The new API patterns
+|   +-- migration-protocol.md         # How to migrate endpoints
+|   +-- error-responses.md            # Standardized errors
++-- decisions/
+    +-- ADR-047-v2-migration.md       # The migration decision

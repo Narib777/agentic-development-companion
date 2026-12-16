@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(*--force*)",
+      "Bash(*DROP*)",
+      "Bash(*DELETE FROM*)",
+      "Write(*.pem)",
+      "Write(*.key)",
+      "Write(*.env)"
+    ],
+    "allow": [
+      "Read(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "Edit(src/*)",
+      "Edit(tests/*)",
+      "Bash(npm test*)",
+      "Bash(npm run*)",
+      "Bash(git status)",
+      "Bash(git diff*)"
+    ],
+    "ask": [
+      "Write(*)",
+      "Bash(git commit*)",
+      "Bash(git push*)"
+    ],
+    "defaultMode": "default"
+  }
+}

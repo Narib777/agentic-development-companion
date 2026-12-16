@@ -1,0 +1,14 @@
+"This is a backend-api session.
+
+Startup sequence:
+1. Read CLAUDE.md for project-specific context
+2. Read /workspace/CROSS_PROJECT_COORDINATION.md for:
+   - Current work affecting this project
+   - Decisions from other projects I should know about
+   - Any blockers this project can help resolve
+   - Dependencies that might affect my work today
+3. Read context/core/SESSION_STATE.md for
+   session continuity
+4. Summarize what I should know before we begin
+
+Today's focus: Implementing the avatar upload endpoint"

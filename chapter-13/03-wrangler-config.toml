@@ -1,0 +1,22 @@
+# Chapter 13: Infrastructure Development
+# Cloudflare Wrangler Configuration
+#
+# Multi-environment configuration for the API proxy Worker.
+# Defines KV namespace bindings and per-environment backend URLs.
+
+name = "api-proxy"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://myapp.com"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "your-kv-namespace-id"
+
+[env.production]
+vars = { BACKEND_URL = "https://api.myapp.com" }
+
+[env.staging]
+vars = { BACKEND_URL = "https://staging-api.myapp.com" }

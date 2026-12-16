@@ -1,0 +1,108 @@
+# Rollback Workflow
+# Chapter 14: CI/CD Integration
+#
+# Manual-trigger rollback to a known-good tagged version.
+# Features:
+# - Tag validation (prevents deploying nonexistent versions)
+# - Fresh build from the tagged commit (doesn't rely on old artifacts)
+# - Health check with retry logic after rollback
+# - Automatic incident record via GitHub Issue
+#
+# Place this file at: .github/workflows/rollback.yml
+
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to rollback to (e.g., v1.2.3)'
+        required: true
+        type: string
+      reason:
+        description: 'Reason for rollback'
+        required: true
+        type: string
+
+jobs:
+  rollback:
+    name: Rollback Production
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Log rollback
+        run: |
+          echo "[ROLLBACK] ROLLBACK INITIATED"
+          echo "Target version: ${{ github.event.inputs.version }}"
+          echo "Reason: ${{ github.event.inputs.reason }}"
+          echo "Initiated by: ${{ github.actor }}"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.version }}
+          fetch-depth: 0
+
+      - name: Verify version exists
+        run: |
+          if ! git describe --exact-match --tags HEAD 2>/dev/null; then
+            echo "ERROR: Tag ${{ github.event.inputs.version }} not found"
+            echo "Available recent tags:"
+            git tag --sort=-version:refname | head -10
+            exit 1
+          fi
+          echo "[OK] Tag verified: ${{ github.event.inputs.version }}"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build from tagged version
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy rollback
+        run: npm run deploy:production
+        env:
+          DEPLOY_TOKEN: ${{ secrets.PRODUCTION_DEPLOY_TOKEN }}
+
+      - name: Verify rollback
+        run: |
+          echo "Waiting for deployment to stabilize..."
+          sleep 60
+
+          for i in {1..10}; do
+            if curl -sf https://api.example.com/health; then
+              echo "[OK] Health check passed"
+              exit 0
+            fi
+            echo "Health check attempt $i failed, retrying..."
+            sleep 10
+          done
+
+          echo "[FAIL] Health check failed after rollback"
+          exit 1
+
+      - name: Create rollback record
+        if: always()
+        run: |
+          STATUS="${{ job.status }}"
+          gh issue create \
+            --title "[ROLLBACK] Rollback to ${{ github.event.inputs.version }}" \
+            --body "## Rollback Record
+
+          **Target version:** ${{ github.event.inputs.version }}
+          **Initiated by:** ${{ github.actor }}
+          **Status:** $STATUS
+          **Time:** $(date -u)
+
+          **Reason:**
+          ${{ github.event.inputs.reason }}
+
+          ---
+          *Please investigate the issue that required this rollback.*" \
+            --label "incident,rollback"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

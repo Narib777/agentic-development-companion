@@ -1,0 +1,7 @@
+/workspace/patterns/
++-- README.md              # Pattern index
++-- api-errors.md          # Error handling pattern
++-- authentication.md      # Auth flow pattern
++-- pagination.md          # Pagination pattern
++-- date-handling.md       # Date/time pattern
++-- naming-conventions.md  # Naming standards

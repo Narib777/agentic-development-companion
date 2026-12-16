@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(*.env*)",
+      "Read(*secret*)",
+      "Read(*credential*)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Bash(echo $*SECRET*)",
+      "Bash(echo $*PASSWORD*)",
+      "Bash(echo $*KEY*)",
+      "Bash(cat *.env*)"
+    ]
+  }
+}

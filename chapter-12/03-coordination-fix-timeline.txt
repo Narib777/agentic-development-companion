@@ -1,0 +1,10 @@
+Day 1: Sarah creates payment-webhook proposal in coordination file
+       -> Marcus and Alex get notification
+       -> Agreement on payload structure BEFORE coding
+
+Day 2-4: Parallel implementation with shared contract
+       -> All three devs reference same structure
+       -> AI in each repo reads coordination file
+
+Day 5: Integration works first time
+       -> Sprint goals achieved

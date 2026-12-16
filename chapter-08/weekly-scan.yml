@@ -1,0 +1,19 @@
+# .github/workflows/weekly-scan.yml
+# Weekly comprehensive scan with artifact archival
+# Chapter 8: Build Automation and Regression Prevention
+
+name: Weekly Comprehensive Scan
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Monday 6am
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./.build_tracking/scripts/comprehensive_scan.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-scan
+          path: .build_tracking/scans/

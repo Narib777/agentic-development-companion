@@ -1,0 +1,27 @@
+# Security-focused pre-commit hooks
+# Add to .pre-commit-config.yaml for AI-generated code security
+
+repos:
+  # Python security linting
+  - repo: https://github.com/PyCQA/bandit
+    rev: '1.7.7'
+    hooks:
+      - id: bandit
+        args: ['-r', 'src/']
+        exclude: tests/
+
+  # Secret detection (all languages)
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+
+  # JavaScript/TypeScript security
+  - repo: local
+    hooks:
+      - id: eslint-security
+        name: ESLint Security Rules
+        entry: npx eslint --plugin security
+               --rule 'security/detect-object-injection: error'
+        language: system
+        types: [javascript, typescript]

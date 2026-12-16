@@ -1,0 +1,97 @@
+# Production Deployment Workflow
+# Chapter 14: CI/CD Integration
+#
+# Tag-based production deployment (vX.Y.Z format).
+# Validates semver tag format before deploying.
+# Uses GitHub environment protection rules for optional manual approval.
+# Creates a GitHub Release with auto-generated release notes.
+#
+# Place this file at: .github/workflows/deploy-production.yml
+
+name: Deploy to Production
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'  # Matches v1.0.0, v2.3.1, etc.
+
+jobs:
+  validate:
+    name: Validate Release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: Validate tag format
+        id: version
+        run: |
+          TAG="${{ github.ref_name }}"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid tag format: $TAG"
+            echo "Expected format: v1.2.3"
+            exit 1
+          fi
+          echo "version=$TAG" >> $GITHUB_OUTPUT
+
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: validate
+    environment: production  # Requires approval if configured
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for production
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Deploy to production
+        run: npm run deploy:production
+        env:
+          DEPLOY_TOKEN: ${{ secrets.PRODUCTION_DEPLOY_TOKEN }}
+
+      - name: Wait for deployment
+        run: sleep 60
+
+      - name: Verify deployment
+        run: |
+          for i in {1..10}; do
+            response=$(curl -sf https://api.example.com/health)
+            if [ $? -eq 0 ]; then
+              echo "Health check passed"
+              echo "Response: $response"
+              exit 0
+            fi
+            echo "Attempt $i failed, waiting..."
+            sleep 15
+          done
+          exit 1
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v1
+        with:
+          generate_release_notes: true
+          tag_name: ${{ needs.validate.outputs.version }}
+
+      - name: Notify team
+        if: always()
+        run: |
+          VERSION="${{ needs.validate.outputs.version }}"
+          if [ "${{ job.status }}" == "success" ]; then
+            echo "[SUCCESS] Production deployment: $VERSION"
+          else
+            echo "[FAILED] Production deployment: $VERSION"
+          fi

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "github-delegated": {
+      "command": "node",
+      "args": ["./mcp-servers/github-delegated/index.js"],
+      "env": {
+        "OAUTH_CLIENT_ID": "${OAUTH_CLIENT_ID}",
+        "OAUTH_CLIENT_SECRET": "${OAUTH_CLIENT_SECRET}",
+        "OAUTH_TOKEN_ENDPOINT": "https://auth.example.com/oauth/token"
+      },
+      "oauth": {
+        "type": "token-exchange",
+        "scopes": ["repo:read", "issues:write"],
+        "subject_token_type": "urn:ietf:params:oauth:token-type:access_token"
+      }
+    }
+  }
+}

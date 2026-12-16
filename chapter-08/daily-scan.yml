@@ -1,0 +1,15 @@
+# .github/workflows/daily-scan.yml
+# Daily lightweight scan for code health
+# Chapter 8: Build Automation and Regression Prevention
+
+name: Daily Scan
+on:
+  schedule:
+    - cron: '0 6 * * *'  # 6am daily
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./.build_tracking/scripts/scan_technical_debt.sh
