@@ -13,6 +13,19 @@ const server = new Server(
   { capabilities: { tools: {} } }
 );
 
+// Named queries only. The agent picks a query and supplies values; it never supplies SQL.
+// Free-form SQL would let a "database:read" user, or text that tricked the model, change or delete data.
+const QUERIES: Record<string, { sql: string; params: string[] }> = {
+  orders_by_customer: {
+    sql: "SELECT id, status, total FROM orders WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100",
+    params: ["customerId"]
+  },
+  order_by_id: {
+    sql: "SELECT id, status, total FROM orders WHERE id = $1",
+    params: ["orderId"]
+  }
+};
+
 // Middleware to extract and validate user context
 function getUserContext(request: any): UserContext {
   const token = request.params._meta?.authToken;
@@ -40,9 +53,21 @@ server.setRequestHandler("tools/call", async (request) => {
       throw new Error("Insufficient permissions");
     }
 
-    // Execute with user's identity for audit
+    const { queryName, values = {} } = request.params.arguments ?? {};
+    if (!Object.hasOwn(QUERIES, queryName)) {
+      throw new Error("Unknown query");
+    }
+    const query = QUERIES[queryName];
+    const params = query.params.map((name) => {
+      if (typeof values[name] !== "string") {
+        throw new Error(`Missing value: ${name}`);
+      }
+      return values[name];
+    });
+
+    // Execute with user's identity, as bound parameters
     const result = await executeWithIdentity(user, async (db) => {
-      return db.query(request.params.arguments.sql);
+      return db.query(query.sql, params);
     });
 
     // Log the action with full identity chain
@@ -51,7 +76,7 @@ server.setRequestHandler("tools/call", async (request) => {
       subject: user.userId,
       actor: "claude-agent",
       sessionId: user.sessionId,
-      query: request.params.arguments.sql,
+      query: queryName,
       timestamp: new Date()
     });
 
@@ -63,7 +88,8 @@ async function executeWithIdentity<T>(
   user: UserContext,
   action: (db: DatabaseClient) => Promise<T>
 ): Promise<T> {
-  // Create connection with user's identity
+  // Create connection with user's identity. Give it a read-only database role, so the
+  // database enforces "database:read" even if this server has a bug.
   const db = await connectWithUserContext(user.userId);
 
   try {

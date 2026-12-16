@@ -33,15 +33,24 @@ jobs:
     name: Emergency Deployment
     runs-on: ubuntu-latest
     environment: production-emergency  # Separate environment, can have different rules
+    permissions:
+      contents: read
+      issues: write
+    env:
+      # Inputs reach scripts as environment variables. Writing ${{ inputs }} inside a run: script
+      # would let whoever types the input run commands with the deploy token.
+      REASON: ${{ github.event.inputs.reason }}
+      SKIP_TESTS: ${{ github.event.inputs.skip_tests }}
+      ACTOR: ${{ github.actor }}
 
     steps:
       - name: Log emergency deployment
         run: |
           echo "[EMERGENCY] EMERGENCY DEPLOYMENT INITIATED"
           echo "========================================"
-          echo "Reason: ${{ github.event.inputs.reason }}"
-          echo "Initiated by: ${{ github.actor }}"
-          echo "Skip tests: ${{ github.event.inputs.skip_tests }}"
+          echo "Reason: $REASON"
+          echo "Initiated by: $ACTOR"
+          echo "Skip tests: $SKIP_TESTS"
           echo "Commit: ${{ github.sha }}"
           echo "Time: $(date -u)"
           echo "========================================"
@@ -76,16 +85,16 @@ jobs:
       - name: Create incident record
         run: |
           gh issue create \
-            --title "[EMERGENCY] Emergency deployment: ${{ github.event.inputs.reason }}" \
+            --title "[EMERGENCY] Emergency deployment: $REASON" \
             --body "## Emergency Deployment Record
 
-          **Deployed by:** ${{ github.actor }}
+          **Deployed by:** $ACTOR
           **Time:** $(date -u)
           **Commit:** ${{ github.sha }}
-          **Tests skipped:** ${{ github.event.inputs.skip_tests }}
+          **Tests skipped:** $SKIP_TESTS
 
           **Reason:**
-          ${{ github.event.inputs.reason }}
+          $REASON
 
           ---
           *This issue was automatically created to document the emergency deployment.*

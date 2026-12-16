@@ -29,29 +29,45 @@ jobs:
     name: Rollback Production
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      issues: write
+    env:
+      # Inputs reach scripts as environment variables. Writing ${{ inputs }} inside a run: script
+      # would let whoever types the input run commands with the deploy token.
+      VERSION: ${{ github.event.inputs.version }}
+      REASON: ${{ github.event.inputs.reason }}
+      ACTOR: ${{ github.actor }}
 
     steps:
+      - name: Check version format
+        run: |
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: version must look like v1.2.3"
+            exit 1
+          fi
+
       - name: Log rollback
         run: |
           echo "[ROLLBACK] ROLLBACK INITIATED"
-          echo "Target version: ${{ github.event.inputs.version }}"
-          echo "Reason: ${{ github.event.inputs.reason }}"
-          echo "Initiated by: ${{ github.actor }}"
+          echo "Target version: $VERSION"
+          echo "Reason: $REASON"
+          echo "Initiated by: $ACTOR"
 
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version }}
+          ref: refs/tags/${{ github.event.inputs.version }}
           fetch-depth: 0
 
       - name: Verify version exists
         run: |
           if ! git describe --exact-match --tags HEAD 2>/dev/null; then
-            echo "ERROR: Tag ${{ github.event.inputs.version }} not found"
+            echo "ERROR: Tag $VERSION not found"
             echo "Available recent tags:"
             git tag --sort=-version:refname | head -10
             exit 1
           fi
-          echo "[OK] Tag verified: ${{ github.event.inputs.version }}"
+          echo "[OK] Tag verified: $VERSION"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -88,21 +104,21 @@ jobs:
       - name: Create rollback record
         if: always()
         run: |
-          STATUS="${{ job.status }}"
           gh issue create \
-            --title "[ROLLBACK] Rollback to ${{ github.event.inputs.version }}" \
+            --title "[ROLLBACK] Rollback to $VERSION" \
             --body "## Rollback Record
 
-          **Target version:** ${{ github.event.inputs.version }}
-          **Initiated by:** ${{ github.actor }}
+          **Target version:** $VERSION
+          **Initiated by:** $ACTOR
           **Status:** $STATUS
           **Time:** $(date -u)
 
           **Reason:**
-          ${{ github.event.inputs.reason }}
+          $REASON
 
           ---
           *Please investigate the issue that required this rollback.*" \
             --label "incident,rollback"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
