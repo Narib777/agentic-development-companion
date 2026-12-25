@@ -20,11 +20,32 @@ Companion code for Chapter 8 of *Agentic Development: The Complete Guide to AI-A
 ## Quick Start
 
 1. Run `setup-build-tracking.sh` in your project root to create the directory structure
-2. Copy `capture-baseline.sh` and `check-regression.sh` into `.build_tracking/scripts/`
-3. Add platform-specific checks from `platform-checks-ios.sh` or `platform-checks-web.sh` as needed
-4. Copy the appropriate GitHub Actions workflows to `.github/workflows/`
-5. Start `ERROR_PATTERNS.md` in your `context/quality/` directory
+2. Copy the scripts, workflows and error template (commands below)
+3. Paste platform-specific checks from `platform-checks-ios.sh` or `platform-checks-web.sh` into `check_regression.sh` as needed
+4. Keep only the GitHub Actions workflows you want
+5. Grow `context/quality/ERROR_PATTERNS.md` as you fix issues
 6. Capture your first baseline: `.build_tracking/scripts/capture_baseline.sh`
+
+Run these from this directory. They never replace a file that has content:
+
+Change the PROJECT line to your own folder first.
+
+```bash
+PROJECT=/path/to/your/project
+if [ -n "$PROJECT" ] && [ -d "$PROJECT" ]; then
+  mkdir -p "$PROJECT/.build_tracking/scripts" "$PROJECT/.github/workflows" "$PROJECT/context/quality"
+  for pair in capture-baseline.sh:capture_baseline.sh check-regression.sh:check_regression.sh; do
+    dest="$PROJECT/.build_tracking/scripts/${pair#*:}"
+    if [ -s "$dest" ]; then echo "$dest exists: merge by hand"; else cp "${pair%:*}" "$dest"; chmod +x "$dest"; fi
+  done
+  for f in daily-scan.yml weekly-scan.yml build-and-test.yml; do
+    if [ -e "$PROJECT/.github/workflows/$f" ]; then echo "$PROJECT/.github/workflows/$f exists: merge by hand"; else cp "$f" "$PROJECT/.github/workflows/$f"; fi
+  done
+  if [ -e "$PROJECT/context/quality/ERROR_PATTERNS.md" ]; then echo "$PROJECT/context/quality/ERROR_PATTERNS.md exists: merge by hand"; else cp ERROR_PATTERNS.md "$PROJECT/context/quality/ERROR_PATTERNS.md"; fi
+else
+  echo "Nothing done: set PROJECT to an existing folder first"
+fi
+```
 
 ## Customization
 

@@ -43,7 +43,7 @@ Every project must have:
 - GitHub Copilot
 
 ### Permission Settings
-- Development: bypassPermissions allowed
+- Development: bypassPermissions only in a throwaway container or virtual machine (it switches off all permission checks)
 - Staging: acceptEdits only
 - Production: default (ask permission)
 

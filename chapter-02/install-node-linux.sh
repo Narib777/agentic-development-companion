@@ -5,7 +5,15 @@
 set -e
 
 echo "Installing nvm (Node Version Manager)..."
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+INSTALLER=$(mktemp)
+curl -fsSL -o "$INSTALLER" https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh
+echo "Downloaded to $INSTALLER. Read it before running it: it runs as you and edits your shell profile."
+read -r -p "Run it now? [y/N] " answer || answer=""
+if [ "$answer" != "y" ]; then
+    echo "Nothing was run."
+    exit 0
+fi
+bash "$INSTALLER"
 
 # Load nvm
 export NVM_DIR="$HOME/.nvm"

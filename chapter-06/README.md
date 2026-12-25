@@ -6,6 +6,8 @@ This directory contains the scripts, templates, and configuration files for buil
 
 ## Files
 
+**These files are not included in this repository.** The list below is what the chapter describes.
+
 | File | Description |
 |------|-------------|
 | `quick-capture-debt.sh` | Shell script for instant debt capture (30-second rule) with unique ID generation |
@@ -19,17 +21,7 @@ This directory contains the scripts, templates, and configuration files for buil
 
 ## Usage
 
-These files form a complete debt management system. Start with:
-
-1. Install `quick-capture-debt.sh` and create a shell alias for instant capture
-2. Copy `TECHNICAL_DEBT-template.md` to your project's `context/quality/` directory
-3. Run `scan-technical-debt.sh` for an initial debt assessment
-4. Add `sprint-planning-checklist.md` to your sprint planning process
-5. Configure `debt-scan-ci.yml` for automated weekly scanning
-
-## Customization
-
-The scanning script checks for patterns common across JavaScript, TypeScript, Python, and Swift projects. Edit the file extension filters and pattern checks to match your specific tech stack.
+Use the chapter's prompts to create your own versions.
 
 ## License
 

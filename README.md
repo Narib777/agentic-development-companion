@@ -26,7 +26,7 @@ The book prints links that end in a chapter, such as `.../agentic-development-co
 | 20. Team Adoption and Scaling | `chapter-16` |
 | 22. The Evolution of AI-Assisted Development | `chapter-17` |
 
-The other Third Edition chapters have no folder of their own yet. Some Second Edition folders (3, 4, 6, 18, 19 and 20) hold notes only, not code. General templates, prompts and checklists are in [Agentic-Development](https://github.com/Synthetic-Insights-LLC/Agentic-Development).
+The other Third Edition chapters have no folder of their own yet. Some Second Edition folders (3, 4, 6, 18, 19 and 20) hold notes only, not code.
 
 Found a problem? [Open an issue](https://github.com/Narib777/agentic-development-companion/issues).
 

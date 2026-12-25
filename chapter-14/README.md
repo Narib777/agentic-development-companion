@@ -55,6 +55,25 @@ your-repo/
       ADR-template.md          # from 11-adr-template.md
 ```
 
+To copy them without replacing files you already have, run this from this directory, keeping only the workflows you want:
+
+Change the PROJECT line to your own folder first.
+
+```bash
+PROJECT=/path/to/your/project
+if [ -n "$PROJECT" ] && [ -d "$PROJECT" ]; then
+  mkdir -p "$PROJECT/.github/workflows" "$PROJECT/docs/decisions"
+  for pair in 01-quality-checks.yml:quality.yml 04-deploy-staging.yml:deploy-staging.yml \
+    05-deploy-production.yml:deploy-production.yml 07-dependabot-auto-merge.yml:dependabot-auto-merge.yml \
+    08-emergency-hotfix.yml:emergency-hotfix.yml 09-rollback.yml:rollback.yml; do
+    if [ -e "$PROJECT/.github/workflows/${pair#*:}" ]; then echo "$PROJECT/.github/workflows/${pair#*:} exists: merge by hand"; else cp "${pair%:*}" "$PROJECT/.github/workflows/${pair#*:}"; fi
+  done
+  if [ -e "$PROJECT/docs/decisions/ADR-template.md" ]; then echo "$PROJECT/docs/decisions/ADR-template.md exists: merge by hand"; else cp 11-adr-template.md "$PROJECT/docs/decisions/ADR-template.md"; fi
+else
+  echo "Nothing done: set PROJECT to an existing folder first"
+fi
+```
+
 ## Related Chapters
 
 - **Chapter 7:** Testing with AI Assistance (test strategies that feed into CI quality gates)

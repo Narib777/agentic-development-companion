@@ -9,6 +9,7 @@
 # - Automatic incident record via GitHub Issue
 #
 # Place this file at: .github/workflows/rollback.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Rollback
 

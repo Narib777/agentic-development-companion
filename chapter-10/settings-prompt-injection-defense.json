@@ -1,9 +1,14 @@
 {
   "permissions": {
     "deny": [
-      "Bash(curl*|*)",
-      "Bash(wget*|*)",
-      "Bash(*|*sh)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(sh)",
+      "Bash(bash)",
+      "Bash(sh *)",
+      "Bash(bash *)",
+      "Bash(zsh *)",
+      "Bash(sudo *)",
       "Bash(*>*)",
       "Bash(*base64*decode*)"
     ]

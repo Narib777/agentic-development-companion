@@ -6,6 +6,8 @@ This directory contains memory configuration examples, decision frameworks, and 
 
 ## Files
 
+**These files are not included in this repository.** The list below is what the chapter describes.
+
 | File | Description |
 |------|-------------|
 | `memory-audit-checklist.md` | Quarterly memory review checklist with criteria for keep, update, or delete |
@@ -17,13 +19,7 @@ This directory contains memory configuration examples, decision frameworks, and 
 
 ## Usage
 
-These files are reference implementations. The chapter's "Put It Into Practice" prompts will help you identify your own memory candidates and create an effective, personalized memory system.
-
-To use directly:
-- Review `memory-categories.md` to identify your first five memories
-- Use `memory-decision-framework.md` when unsure whether knowledge belongs in a memory or context file
-- Schedule quarterly reviews using `memory-audit-checklist.md`
-- Adapt `team-memory-policy-template.md` for your organization
+Use the chapter's "Put It Into Practice" prompts to create your own versions.
 
 ## License
 

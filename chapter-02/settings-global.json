@@ -1,15 +1,16 @@
 {
   "permissions": {
-    "allow": [
-      "Bash",
-      "Read",
-      "Write",
-      "Edit",
-      "Glob",
-      "Grep",
-      "Task",
-      "NotebookEdit"
-    ],
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "default",
+    "allow": [],
+    "deny": [
+      "Read(//**/*.env*)",
+      "Read(//**/*secret*)",
+      "Read(//**/*credential*)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.netrc)"
+    ]
   }
 }

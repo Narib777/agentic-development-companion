@@ -4,7 +4,6 @@
 
 # Claude Code shortcuts
 alias c="claude"
-alias ci="claude --dangerously-skip-permissions"
 
 # Quick context loading
 alias cc="claude 'Read CLAUDE.md and SESSION_STATE.md. \

@@ -8,6 +8,7 @@
 #
 # Requires branch protection with required status checks enabled.
 # Place this file at: .github/workflows/dependabot-auto-merge.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Dependabot Auto-Merge
 

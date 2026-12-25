@@ -6,6 +6,7 @@
 # Code signing is disabled for CI — not needed for testing.
 #
 # Place this file at: .github/workflows/ios-quality.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: iOS Quality
 

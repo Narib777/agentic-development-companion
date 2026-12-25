@@ -1,7 +1,8 @@
 {
   "permissions": {
+    "defaultMode": "default",
     "deny": ["Bash(rm -rf:*)"],
     "ask": ["Bash(git push:*)"],
-    "allow": ["Bash", "Read", "Edit"]
+    "allow": ["Bash(git status)"]
   }
 }

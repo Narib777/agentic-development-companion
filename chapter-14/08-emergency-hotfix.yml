@@ -9,6 +9,7 @@
 # - Separate production-emergency environment (different approval rules)
 #
 # Place this file at: .github/workflows/emergency-hotfix.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Emergency Hotfix
 

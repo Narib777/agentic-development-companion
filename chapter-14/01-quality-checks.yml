@@ -6,6 +6,7 @@
 # Build only runs after all quality jobs pass.
 #
 # Place this file at: .github/workflows/quality.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Quality Checks
 

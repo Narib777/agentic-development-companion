@@ -12,6 +12,8 @@ touch .build_tracking/scripts/{capture_baseline.sh,check_regression.sh,scan_tech
 chmod +x .build_tracking/scripts/*.sh
 
 # Add scan outputs to .gitignore (baselines stay in version control)
+# End the last line first, or the new entry would join onto it
+if [ -s .gitignore ] && [ -n "$(tail -c 1 .gitignore)" ]; then echo >> .gitignore; fi
 echo ".build_tracking/scans/" >> .gitignore
 
 echo "[OK] Build tracking structure created at .build_tracking/"

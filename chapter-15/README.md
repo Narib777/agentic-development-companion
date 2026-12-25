@@ -18,6 +18,23 @@ Companion code for Chapter 15 of *Agentic Development: The Complete Guide to AI-
 
 These files serve as starting templates. Copy them into your project's `context/` directory and customize for your specific architecture, tools, and constraints.
 
+To copy them without replacing files you already have, run this from this directory:
+
+Change the PROJECT line to your own folder first.
+
+```bash
+PROJECT=/path/to/your/project
+if [ -n "$PROJECT" ] && [ -d "$PROJECT" ]; then
+  mkdir -p "$PROJECT/context"
+  for f in SYSTEM_MAP.md TOOL_REGISTRY.md FEATURE_PLANNING_TEMPLATE.md SAFETY_GUARDRAILS.md \
+    BUSINESS_CASE_TEMPLATE.md CLAUDE_MD_EXCERPT.md AIOperationLog.swift; do
+    if [ -e "$PROJECT/context/$f" ]; then echo "$PROJECT/context/$f exists: merge by hand"; else cp "$f" "$PROJECT/context/$f"; fi
+  done
+else
+  echo "Nothing done: set PROJECT to an existing folder first"
+fi
+```
+
 ### Quick Start
 
 1. **Start with SYSTEM_MAP.md** -- Document your project's architecture for AI consumption

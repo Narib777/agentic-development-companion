@@ -39,9 +39,24 @@ These files are reference implementations. The chapter's "Put It Into Practice" 
 
 To get started quickly:
 1. Copy `05-cross-project-coordination.md` to your workspace root and customize for your projects
-2. Add the content from `06-project-claude-md-reference.md` to each project's CLAUDE.md
+2. Append `06-project-claude-md-reference.md` to each project's CLAUDE.md
 3. Use `07-session-start-prompt.txt` as your session start template
 4. Adapt `22-breaking-change-protocol.md` for your team's change management process
+
+Run these from this directory (repeat the last line for each project):
+
+Change the WORKSPACE_ROOT and PROJECT lines to your own folders first.
+
+```bash
+WORKSPACE_ROOT=/path/to/your/workspace
+PROJECT=/path/to/your/project
+if [ -n "$WORKSPACE_ROOT" ] && [ -d "$WORKSPACE_ROOT" ] && [ -n "$PROJECT" ] && [ -d "$PROJECT" ]; then
+  if [ -e "$WORKSPACE_ROOT/CROSS_PROJECT_COORDINATION.md" ]; then echo "$WORKSPACE_ROOT/CROSS_PROJECT_COORDINATION.md exists: merge by hand"; else cp 05-cross-project-coordination.md "$WORKSPACE_ROOT/CROSS_PROJECT_COORDINATION.md"; fi
+  { echo; cat 06-project-claude-md-reference.md; } >> "$PROJECT/CLAUDE.md"
+else
+  echo "Nothing done: set WORKSPACE_ROOT and PROJECT to an existing folder first"
+fi
+```
 
 ## Related Chapters
 

@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@anthropic-ai/mcp-server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.5.0",
         "/Users/me/projects",
         "--read-only"
       ]

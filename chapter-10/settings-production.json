@@ -5,20 +5,12 @@
       "Bash(*--force*)",
       "Bash(*DROP*)",
       "Bash(*DELETE FROM*)",
-      "Write(*.pem)",
-      "Write(*.key)",
-      "Write(*.env)"
+      "Edit(*.pem)",
+      "Edit(*.key)",
+      "Edit(*.env)"
     ],
     "allow": [
-      "Read(*)",
-      "Glob(*)",
-      "Grep(*)",
-      "Edit(src/*)",
-      "Edit(tests/*)",
-      "Bash(npm test*)",
-      "Bash(npm run*)",
-      "Bash(git status)",
-      "Bash(git diff*)"
+      "Bash(git status)"
     ],
     "ask": [
       "Write(*)",

@@ -17,7 +17,7 @@ if grep -rn "http://" --include="*.swift" --include="*.ts" .; then
 fi
 
 # Check for hardcoded API keys (security critical)
-if grep -rn "api_key\s*=" --include="*.py" --include="*.ts" .; then
+if grep -rni "api_key\s*=" --include="*.py" --include="*.ts" .; then
     echo "[ALERT] Error: Possible hardcoded API key found"
     ERRORS=$((ERRORS + 1))
 fi

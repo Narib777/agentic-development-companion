@@ -6,6 +6,8 @@ This directory contains all context file templates, directory scaffolding script
 
 ## Files
 
+**These files are not included in this repository.** The list below is what the chapter describes.
+
 | File | Description |
 |------|-------------|
 | `create-context-structure.sh` | Shell script that creates the complete context directory structure for a new project |
@@ -19,24 +21,7 @@ This directory contains all context file templates, directory scaffolding script
 
 ## Usage
 
-These files are reference implementations. The chapter's "Put It Into Practice" prompts will generate versions customized to your specific project, tech stack, and team structure.
-
-To use directly:
-- Run `create-context-structure.sh` in your project root to scaffold the full directory structure
-- Copy and customize the template files for your project
-- Use the session prompts to establish your daily workflow
-
-## Quick Start
-
-```bash
-# Create context structure
-chmod +x create-context-structure.sh
-./create-context-structure.sh
-
-# Customize CLAUDE.md for your project
-cp CLAUDE-template.md /path/to/your/project/CLAUDE.md
-# Edit with your project details
-```
+Use the chapter's "Put It Into Practice" prompts to create your own versions.
 
 ## License
 

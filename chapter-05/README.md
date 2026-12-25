@@ -34,7 +34,17 @@ Code examples extracted from Chapter 5 of *Agentic Development: The Complete Gui
 
 ## Quick Start
 
-1. Copy the appropriate language config to your project root as `.pre-commit-config.yaml`
+1. Copy the appropriate language config (Python shown) to your project root as `.pre-commit-config.yaml`, only if it has none. Run this from this directory, after changing the PROJECT line to your own folder:
+
+   ```bash
+   PROJECT=/path/to/your/project
+   if [ -n "$PROJECT" ] && [ -d "$PROJECT" ]; then
+     if [ -e "$PROJECT/.pre-commit-config.yaml" ]; then echo "$PROJECT/.pre-commit-config.yaml exists: merge by hand"; else cp pre-commit-config-python.yaml "$PROJECT/.pre-commit-config.yaml"; fi
+   else
+     echo "Nothing done: set PROJECT to an existing folder first"
+   fi
+   ```
+
 2. Install pre-commit: `brew install pre-commit` or `pip install pre-commit`
 3. Initialize hooks: `pre-commit install`
 4. Test on all files: `pre-commit run --all-files`

@@ -4,7 +4,7 @@ Companion code for Chapter 11 of *Agentic Development: The Complete Guide to AI-
 
 ## Configuration Files
 
-These JSON files show how to configure various MCP servers in your `~/.claude/settings.json` or project-level `.mcp.json`.
+These JSON files show how to configure various MCP servers in your `~/.claude/settings.json` or project-level `.mcp.json`. Merge the `mcpServers` entry into your existing file; do not replace the file.
 
 | File | Description |
 |------|-------------|
@@ -12,7 +12,7 @@ These JSON files show how to configure various MCP servers in your `~/.claude/se
 | `02-browser-mcp-with-env.json` | Browser server with environment variable credentials |
 | `03-github-mcp-config.json` | GitHub repository operations server |
 | `04-postgres-mcp-config.json` | PostgreSQL database server |
-| `05-postgres-readonly-config.json` | PostgreSQL server with read-only access |
+| `05-postgres-readonly-config.json` | PostgreSQL server; make it read-only with a read-only database user |
 | `06-multi-server-config.json` | Combined browser, GitHub, PostgreSQL, and filesystem servers |
 | `07-capability-declaration.json` | Example MCP capability declaration structure |
 | `08-filesystem-readonly-config.json` | Filesystem server scoped to a specific directory |
@@ -20,6 +20,12 @@ These JSON files show how to configure various MCP servers in your `~/.claude/se
 | `14-jira-mcp-config.json` | Jira project management server |
 | `20-oauth-delegated-config.json` | GitHub server with OAuth 2.0 token exchange |
 | `24-lifecycle-orchestration-config.json` | Multi-server config for development lifecycle automation |
+
+### Package status (checked on npm, December 2026)
+
+- `@modelcontextprotocol/server-filesystem` is maintained, and its `--read-only` flag works in version 2.5.0, which the read-only example names because older versions may ignore the flag.
+- `@anthropic-ai/mcp-server-github`, `@anthropic-ai/mcp-server-postgres`, `@anthropic-ai/mcp-server-slack` and `@anthropic-ai/mcp-server-puppeteer`: This package name doesn't install any more. Use the vendor's current official server, and check it before you run it.
+- There is no confirmed package for Jira: `@anthropic-ai/mcp-server-jira` in `14-jira-mcp-config.json` does not exist on npm. Replace it with a server you have checked, or write your own (see `15-custom-jira-server.ts`).
 
 ## Custom MCP Servers (TypeScript/JavaScript)
 
@@ -83,8 +89,8 @@ Complete server implementations you can use as starting points for your own MCP 
 Most pre-built servers install via npx (no separate installation needed):
 
 ```bash
-# Example: Add GitHub server
-claude mcp add github -- npx -y @anthropic-ai/mcp-server-github
+# Replace NAME and VENDOR_COMMAND with the values from the vendor's documentation
+claude mcp add NAME -- VENDOR_COMMAND
 ```
 
 ## Security Notes
@@ -100,4 +106,4 @@ claude mcp add github -- npx -y @anthropic-ai/mcp-server-github
 - [MCP Specification](https://spec.modelcontextprotocol.io)
 - [MCP Registry](https://registry.modelcontextprotocol.io)
 - [MCP SDK on npm](https://www.npmjs.com/package/@modelcontextprotocol/sdk)
-- [Anthropic MCP Servers](https://github.com/anthropics/mcp-servers)
+- [Anthropic MCP Servers](https://github.com/modelcontextprotocol/servers)

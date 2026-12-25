@@ -1,10 +1,10 @@
 {
   "permissions": {
+    "defaultMode": "default",
     "allow": [
-      "Bash(npm:*)",
-      "Bash(git:*)",
-      "Bash(pytest:*)"
-    ],
-    "defaultMode": "acceptEdits"
+      "Bash(npm test)",
+      "Bash(git status)",
+      "Bash(pytest)"
+    ]
   }
 }

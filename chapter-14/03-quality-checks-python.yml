@@ -6,6 +6,7 @@
 # mypy for type checking, and pytest with coverage.
 #
 # Place this file at: .github/workflows/python-quality.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Python Quality
 

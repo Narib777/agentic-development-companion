@@ -6,6 +6,7 @@
 # Uses GitHub environment secrets for staging-specific configuration.
 #
 # Place this file at: .github/workflows/deploy-staging.yml
+# If that file already exists, merge by hand; do not overwrite it.
 
 name: Deploy to Staging
 

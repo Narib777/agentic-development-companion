@@ -16,7 +16,7 @@
     },
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "@anthropic-ai/mcp-server-filesystem", "./reports"]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./reports"]
     }
   }
 }

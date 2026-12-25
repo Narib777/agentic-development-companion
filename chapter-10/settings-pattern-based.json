@@ -1,12 +1,12 @@
 {
   "permissions": {
+    "defaultMode": "default",
     "allow": [
-      "Bash(npm:*)",
-      "Bash(yarn:*)",
+      "Bash(npm test)",
+      "Bash(yarn test)",
       "Bash(git status)",
-      "Bash(git diff*)",
-      "Bash(pytest:*)",
-      "Bash(swift build:*)"
+      "Bash(pytest)",
+      "Bash(swift build)"
     ],
     "ask": [
       "Bash(git commit:*)",
